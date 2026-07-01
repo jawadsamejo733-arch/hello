@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPSP Synopsis Bot | AI Research Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-user-doctor"></i>
+                <h1>CPSP Synopsis Bot</h1>
+            </div>
+            <button id="settings-btn" class="icon-btn" title="AI Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero / Input Section -->
+            <section class="input-section">
+                <h2>Generate Your CPSP Synopsis</h2>
+                <p>Enter your research topic below. The AI will generate a formatted synopsis following strict CPSP
+                    Pakistan guidelines.</p>
+
+                <div class="input-group-stack">
+                    <input type="text" id="hospital-input"
+                        placeholder="Enter Hospital / Institute Name (e.g. PIMS, Islamabad)..." autocomplete="off"
+                        class="main-input">
+                    <input type="text" id="topic-input" placeholder="Enter Research Topic..." autocomplete="off"
+                        class="main-input">
+
+                    <div class="controls-row">
+                        <label class="toggle-container">
+                            <input type="checkbox" id="reference-mode">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-text">Auto-Generate References (Qwen AI)</span>
+                        </label>
+                    </div>
+
+                    <div class="reference-section" id="manual-reference-section">
+                        <label for="references-input" class="ref-label">
+                            <i class="fa-solid fa-link"></i> Reference URLs (Manual Mode)
+                        </label>
+                        <textarea id="references-input" class="ref-textarea"
+                            placeholder="Paste PubMed or journal article URLs here (one per line)&#10;Example:&#10;https://pubmed.ncbi.nlm.nih.gov/12345678/&#10;https://doi.org/10.1234/example"
+                            rows="4"></textarea>
+                        <small class="ref-help">The bot will fetch and use ONLY these references in the synopsis</small>
+                    </div>
+
+                    <div class="controls-row">
+                        <button id="generate-btn">
+                            <span>Generate Synopsis</span>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="error-msg" class="error-toast hidden"></div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing topic & structuring methodology...</p>
+            </div>
+
+            <!-- Result Section -->
+            <section id="result-section" class="hidden">
+                <div id="single-result-container">
+                    <div class="result-header">
+                        <h3>Generated Synopsis</h3>
+                        <div class="actions">
+                            <button class="secondary-btn" id="copy-btn">
+                                <i class="fa-solid fa-copy"></i> Copy
+                            </button>
+                            <button class="secondary-btn" id="save-word-btn">
+                                <i class="fa-solid fa-file-word"></i> Save Word
+                            </button>
+                            <button class="secondary-btn" id="save-pdf-btn">
+                                <i class="fa-solid fa-file-pdf"></i> Save PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="paper-preview" id="synopsis-content" contenteditable="true"></div>
+                </div>
+
+
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Configure AI</h3>
+                    <button class="close-btn" id="close-settings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label for="api-key">1. Google Gemini API Key (Primary)</label>
+                        <p class="subtitle">Used for synopsis generation.</p>
+                        <input type="password" id="api-key" placeholder="Paste Gemini key here (AIza...)">
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="qwen-key">2. Qwen API Key (Reference Generation)</label>
+                        <p class="subtitle">Used for automatic reference fetching in Vancouver style.</p>
+                        <input type="password" id="qwen-key" placeholder="Paste Qwen key here (sk-...)">
+                    </div>
+
+                    <div class="links">
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank">Get Gemini Key</a> •
+                        <a href="https://help.aliyun.com/zh/model-studio/getting-started/first-api-call-to-qwen"
+                            target="_blank">Get Qwen Key</a>
+                    </div>
+                    <button id="save-key-btn" class="primary-btn">Save All Keys</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js?v=2.4"></script>
+</body>
+
+</html>
